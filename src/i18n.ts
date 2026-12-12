@@ -4,6 +4,7 @@ export type Locale = typeof LOCALES[number];
 const messages = {
 	en: {
 		'nav.home': 'Home', 'nav.features': 'Features', 'nav.optimization': 'Optimization', 'nav.interface': 'Interface', 'nav.statistics': 'Statistics', 'nav.personalization': 'Personalization', 'nav.download': 'Download', 'nav.siteSections': 'Site sections',
+		'profile.menu': 'Open menu', 'profile.admin': 'Admin panel',
 		'repository.label': 'AMF Client on GitHub', 'canvas.label': 'Interactive DDNet map For Site',
 		'site.description': 'AMF Client 2.0.1 — Nova Edition. Explore the real DDNet map and client features.',
 		'language.label': 'Language', 'language.choose': 'Choose language', 'language.en': 'English', 'language.ru': 'Русский', 'language.uk': 'Українська',
@@ -37,6 +38,7 @@ const messages = {
 	},
 	ru: {
 		'nav.home': 'Главная', 'nav.features': 'Возможности', 'nav.optimization': 'Оптимизация', 'nav.interface': 'Интерфейс', 'nav.statistics': 'Статистика', 'nav.personalization': 'Персонализация', 'nav.download': 'Скачать', 'nav.siteSections': 'Разделы сайта',
+		'profile.menu': 'Открыть меню', 'profile.admin': 'Админ-панель',
 		'repository.label': 'AMF Client на GitHub', 'canvas.label': 'Интерактивная DDNet-карта For Site',
 		'site.description': 'AMF Client 2.0.1 — Nova Edition. Исследуйте настоящую карту DDNet и возможности клиента.',
 		'language.label': 'Язык', 'language.choose': 'Выбрать язык', 'language.en': 'English', 'language.ru': 'Русский', 'language.uk': 'Українська',
@@ -70,6 +72,7 @@ const messages = {
 	},
 	uk: {
 		'nav.home': 'Головна', 'nav.features': 'Можливості', 'nav.optimization': 'Оптимізація', 'nav.interface': 'Інтерфейс', 'nav.statistics': 'Статистика', 'nav.personalization': 'Персоналізація', 'nav.download': 'Завантажити', 'nav.siteSections': 'Розділи сайту',
+		'profile.menu': 'Відкрити меню', 'profile.admin': 'Адмін-панель',
 		'repository.label': 'AMF Client на GitHub', 'canvas.label': 'Інтерактивна DDNet-мапа For Site',
 		'site.description': 'AMF Client 2.0.1 — Nova Edition. Досліджуйте справжню мапу DDNet і можливості клієнта.',
 		'language.label': 'Мова', 'language.choose': 'Обрати мову', 'language.en': 'English', 'language.ru': 'Русский', 'language.uk': 'Українська',

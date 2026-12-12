@@ -61,6 +61,26 @@ function initLanguagePicker(){
     onPersistent(document,'keydown',event=>{if((event as KeyboardEvent).key==='Escape'&&!menu.hidden){close();trigger.focus();}});
   }
 }
+function initProfileMenu(){
+  const trigger=$<HTMLButtonElement>('#profile-trigger'),menu=$<HTMLDivElement>('#profile-menu-panel');
+  let closeTimer=0;
+  const close=(restoreFocus=false)=>{
+    if(menu.hidden){if(restoreFocus)trigger.focus();return;}
+    window.clearTimeout(closeTimer);trigger.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');menu.inert=true;menu.dataset.state='closed';
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)menu.hidden=true;
+    else closeTimer=window.setTimeout(()=>{if(menu.dataset.state==='closed')menu.hidden=true;closeTimer=0;},190);
+    if(restoreFocus)trigger.focus();
+  };
+  const open=()=>{
+    window.clearTimeout(closeTimer);closeTimer=0;menu.hidden=false;menu.inert=false;menu.setAttribute('aria-hidden','false');trigger.setAttribute('aria-expanded','true');
+    requestAnimationFrame(()=>{if(trigger.getAttribute('aria-expanded')==='true')menu.dataset.state='open';});
+  };
+  onPersistent(trigger,'click',()=>{if(trigger.getAttribute('aria-expanded')==='true')close();else open();});
+  onPersistent(trigger,'keydown',event=>{if((event as KeyboardEvent).key==='ArrowDown'){event.preventDefault();if(trigger.getAttribute('aria-expanded')!=='true')open();menu.querySelector<HTMLElement>('[role="menuitem"]')?.focus();}});
+  onPersistent(menu,'click',event=>{if((event.target as Element).closest('[role="menuitem"]'))close();});
+  onPersistent(document,'pointerdown',event=>{const target=event.target;if(target instanceof Element&&!target.closest('.profile-menu'))close();});
+  onPersistent(document,'keydown',event=>{if((event as KeyboardEvent).key==='Escape'&&trigger.getAttribute('aria-expanded')==='true')close(true);});
+}
 function abortError(){return new DOMException('Desktop application stopped','AbortError');}
 function ensureActive(signal:AbortSignal){if(signal.aborted)throw abortError();}
 function image(url:string,signal:AbortSignal){return new Promise<HTMLImageElement>((resolve,reject)=>{const i=new Image();const cleanup=()=>{signal.removeEventListener('abort',abort);i.onload=null;i.onerror=null;};const abort=()=>{cleanup();i.src='';reject(abortError());};i.onload=()=>{cleanup();resolve(i);};i.onerror=()=>{cleanup();reject(new Error(`Не удалось загрузить ресурс: ${url}`));};if(signal.aborted){abort();return;}signal.addEventListener('abort',abort,{once:true});i.src=url;});}
@@ -306,7 +326,7 @@ function activateApp(){
     if(controller.signal.aborted&&desktopMedia.matches&&!appStarted)activateApp();
   });
 }
-initLanguagePicker();refreshLocalization();
+initLanguagePicker();initProfileMenu();refreshLocalization();
 const desktopMedia=window.matchMedia('(min-width: 1024px)');
 const viewportMode=new DesktopModeController(()=>{document.body.classList.remove('desktop-gated');activateApp();},()=>{document.body.classList.add('desktop-gated');deactivateApp();});
 onPersistent(desktopMedia,'change',(event:Event)=>viewportMode.update((event as MediaQueryListEvent).matches?1024:0));

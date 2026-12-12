@@ -336,6 +336,21 @@ body:not(.layout-edit-mode) #world-space [data-layout-removed=true]{display:none
 @media(max-width:600px){header .nav-cluster{order:2;width:100%;max-width:100%;flex:1 1 100%}.nav-cluster nav{width:auto;max-width:none;flex:1 1 auto}.language-switcher{flex:0 0 auto}#language-trigger{min-width:48px;padding:9px 9px}.repo{display:none}}
 @media(prefers-reduced-motion:reduce){#language-trigger,#language-menu button{transition:none}}
 
+/* Compact owner entry, separate from the locale picker and section camera. */
+.profile-menu{position:relative;z-index:8;flex:0 0 auto}
+#profile-trigger{width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid rgba(219,237,250,.23);border-radius:50%;color:#e7f2fa;background:rgba(11,22,34,.72);box-shadow:inset 0 1px rgba(255,255,255,.06);transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,box-shadow 180ms ease,transform 180ms ease}
+#profile-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#profile-trigger:hover,#profile-trigger[aria-expanded=true]{color:#fff;background:rgba(34,54,73,.9);border-color:rgba(190,224,246,.45);box-shadow:0 5px 17px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.1);transform:translateY(-1px)}
+#profile-trigger:focus-visible{outline:2px solid #99dbff;outline-offset:3px}
+.profile-menu-panel{position:absolute;top:calc(100% + 9px);right:0;min-width:205px;padding:6px;border:1px solid rgba(199,221,240,.2);border-radius:13px;background:rgba(15,24,36,.91);box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity 180ms cubic-bezier(.22,1,.36,1),transform 180ms cubic-bezier(.22,1,.36,1)}
+.profile-menu-panel[data-state=open]{opacity:1;transform:translateY(0);pointer-events:auto}
+.profile-menu-panel a{display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 11px;border:1px solid transparent;border-radius:9px;color:#e5edf5;font:600 12px/1.25 Inter,Manrope,sans-serif;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+.profile-menu-panel a svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:#b9d9f2;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.profile-menu-panel a:hover,.profile-menu-panel a:focus-visible{color:#fff;background:rgba(157,202,233,.11);border-color:rgba(186,220,242,.12);outline:none}
+.profile-menu-panel a:hover svg,.profile-menu-panel a:focus-visible svg{stroke:#d6edff}
+@media(max-width:600px){#profile-trigger{width:36px;height:36px}.profile-menu-panel{top:calc(100% + 7px);min-width:190px}}
+@media(prefers-reduced-motion:reduce){#profile-trigger,.profile-menu-panel,.profile-menu-panel a{transition:none!important}#profile-trigger:hover,#profile-trigger[aria-expanded=true]{transform:none}}
+
 /* Final rendering polish: world geometry is projected per element, never by scaling text as one layer. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:Inter,Manrope,system-ui,sans-serif;font-weight:450;font-kerning:normal}

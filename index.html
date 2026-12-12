@@ -32,6 +32,17 @@
 					<button type="button" role="option" data-locale="uk" aria-selected="false">Українська</button>
 				</div>
 			</div>
+			<div class="profile-menu">
+				<button id="profile-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Open menu" data-i18n-attr="aria-label:profile.menu">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19c.65-3.2 3-5 6.5-5s5.85 1.8 6.5 5"/></svg>
+				</button>
+				<div id="profile-menu-panel" class="profile-menu-panel" role="menu" aria-label="Site menu" data-i18n-attr="aria-label:profile.menu" data-state="closed" aria-hidden="true" hidden inert>
+					<a href="https://amf-client-presence.amfclient.workers.dev/admin" role="menuitem" data-i18n-attr="aria-label:profile.admin" aria-label="Admin panel">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"/><path d="m9.2 12.1 1.9 1.9 3.8-4"/></svg>
+						<span data-i18n="profile.admin">Admin panel</span>
+					</a>
+				</div>
+			</div>
 		</div>
 		<a class="repo" href="https://github.com/AlyaDDNet/AMF-Client" target="_blank" rel="noopener noreferrer" aria-label="AMF Client on GitHub" data-i18n-attr="aria-label:repository.label">GitHub ↗</a>
 	</header>
