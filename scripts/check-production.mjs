@@ -1,6 +1,11 @@
 import { readdir,readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 const files=await readdir('dist/assets');
+const html=await readFile('dist/index.html','utf8');
+const csp=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1]??'';
+for(const directive of ["default-src 'self'","base-uri 'self'","object-src 'none'","script-src 'self'","connect-src 'self'","upgrade-insecure-requests"])if(!csp.includes(directive))throw new Error(`Production CSP directive is missing: ${directive}`);
+if(!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin"'))throw new Error('Production referrer policy is missing.');
+if(files.some(f=>/\.(?:js|css)\.map$/i.test(f)))throw new Error('JavaScript and CSS source maps must not be deployed.');
 for(const name of files.filter(f=>/\.(js|css)$/.test(f))){const text=await readFile(join('dist/assets',name),'utf8');for(const secret of ['__dev/route','__dev/site-content','Редактируемый раздел','Редактор маршрута','point-camera','LOCAL DEVELOPMENT ONLY','#route-editor'])if(text.includes(secret))throw new Error(`Developer editor leaked into production: ${name} / ${secret}`);}
 if(files.some(f=>f.startsWith('editor-')))throw new Error('Editor chunk in production');
 const content=JSON.parse(await readFile('dist/site-sections.json','utf8'));
