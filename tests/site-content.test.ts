@@ -12,16 +12,40 @@ import { LOCALES, translationKeys, translate } from '../src/i18n';
 const contentPath = resolve('public/site-sections.json');
 const routePath = resolve('public/camera-route.json');
 
-test('verified direct download buttons are restored inside the download frame', async () => {
+test('AMF Client 2.1 platform downloads use the published release assets', async () => {
 	const content = validateContent(JSON.parse(await readFile(contentPath, 'utf8')));
-	assert.equal(AMF_DOWNLOAD.url, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.0.1/AMFClient-2.0.1-Nova-Portable.zip');
-	assert.equal(AMF_DOWNLOAD.releaseUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.0.1');
-	assert.equal(AMF_DOWNLOAD.assetName, 'AMFClient-2.0.1-Nova-Portable.zip');
+	assert.equal(AMF_DOWNLOAD.version, '2.1.0');
+	assert.equal(AMF_DOWNLOAD.url, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Windows-x64-Release-Portable.zip');
+	assert.equal(AMF_DOWNLOAD.linuxUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Linux-x86_64-Release-Portable.tar.gz');
+	assert.equal(AMF_DOWNLOAD.androidUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Android-Universal-Release.apk');
+	assert.equal(AMF_DOWNLOAD.releaseUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.0');
+	assert.equal(AMF_DOWNLOAD.assetName, 'AMFClient-2.1.0-Nova-Windows-x64-Release-Portable.zip');
 	const actions = content.sections.find(section => section.id === 'download')?.actions ?? [];
-	assert.equal(actions.length, 2);
-	assert.equal(actions[0]?.download, true);
-	assert.equal(actions[0]?.href, AMF_DOWNLOAD.url);
-	assert.equal(actions[1]?.href, AMF_DOWNLOAD.releaseUrl);
+	assert.equal(actions.length, 4);
+	assert.deepEqual(actions.slice(0, 3).map(action => [action.label, action.href, action.download]), [
+		['i18n:download.windows', AMF_DOWNLOAD.url, true],
+		['i18n:download.linux', AMF_DOWNLOAD.linuxUrl, true],
+		['i18n:download.android', AMF_DOWNLOAD.androidUrl, true],
+	]);
+	assert.deepEqual([actions[3]?.label, actions[3]?.href, actions[3]?.download], ['i18n:download.github', AMF_DOWNLOAD.releaseUrl, undefined]);
+	const expectedLayout = {
+		desktop: [[22, 256, 279, 56], [317, 256, 279, 56], [22, 318, 279, 56], [317, 318, 279, 56]],
+		tablet: [[22, 330, 139, 42], [167, 330, 139, 42], [312, 330, 139, 42], [457, 330, 139, 42]],
+		mobile: [[18, 505, 336, 58], [18, 571, 336, 58], [18, 637, 336, 58], [18, 703, 336, 58]],
+	} as const;
+	const download = content.sections.find(section => section.id === 'download')!;
+	for (const [breakpoint, expected] of Object.entries(expectedLayout)) {
+		for (const [index, [x, y, width, height]] of expected.entries()) {
+			const item = download.layout?.[breakpoint as keyof typeof expectedLayout]?.[`action-${index}`];
+			assert.ok(item, `${breakpoint}:action-${index} has a saved layout`);
+			assert.deepEqual([item.worldX, item.worldY, item.width, item.height], [x, y, width, height]);
+			assert.equal(item.coordinateSpace, 'parent');
+			assert.equal(item.parentId, 'nova-panel');
+		}
+	}
+	const html = await readFile(resolve('index.html'), 'utf8');
+	assert.ok(html.includes(`class="desktop-gate-download" href="${AMF_DOWNLOAD.androidUrl}" download`));
+	assert.match(html, /data-i18n="desktopOnly\.apkNote"/);
 });
 
 test('all seven outer frames match desktop dimensions on tablet and mobile without moving any layout object', async () => {
