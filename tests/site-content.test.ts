@@ -46,6 +46,7 @@ test('AMF Client 2.1 platform downloads use the published release assets', async
 	const html = await readFile(resolve('index.html'), 'utf8');
 	assert.ok(html.includes(`class="desktop-gate-download" href="${AMF_DOWNLOAD.androidUrl}" download`));
 	assert.match(html, /data-i18n="desktopOnly\.apkNote"/);
+	assert.equal((html.match(/href="https:\/\/discord\.gg\/ZZGGnBvJeK"/g) ?? []).length, 2);
 });
 
 test('all seven outer frames match desktop dimensions on tablet and mobile without moving any layout object', async () => {

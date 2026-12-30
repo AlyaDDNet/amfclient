@@ -35,6 +35,7 @@ for(const breakpoint of ['desktop','tablet','mobile'])for(let index=0;index<4;in
 }
 const androidUrl=expectedDownloads[2][1];
 if(!html.includes(`href="${androidUrl}" download`)||!html.includes('data-i18n="desktopOnly.apkNote"'))throw new Error('The mobile gate Android APK download and platform note are missing.');
+if((html.match(/href="https:\/\/discord\.gg\/ZZGGnBvJeK"/g)??[]).length!==2)throw new Error('The desktop and mobile Discord links are missing.');
 const bundleText=(await Promise.all(files.filter(f=>f.endsWith('.js')).map(f=>readFile(join('dist/assets',f),'utf8')))).join('\n');
 for(const [,url] of expectedDownloads)if(!bundleText.includes(url))throw new Error(`The platform download URL was not retained in the production bundle: ${url}`);
-console.log('Production check passed: editor code is absent, seven localized content frames are configured for three breakpoints, all three AMF Client 2.1 platform downloads are direct, the GitHub release link is retained, and the mobile gate exposes the Android APK with an iPhone/iPad compatibility note.');
+console.log('Production check passed: editor code is absent, seven localized content frames are configured for three breakpoints, all three AMF Client 2.1 platform downloads are direct, GitHub and Discord links are retained, and the mobile gate exposes the Android APK with an iPhone/iPad compatibility note.');

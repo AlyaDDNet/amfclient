@@ -72,6 +72,8 @@ test('desktop-only screen strings follow the selected locale immediately and kee
 	assert.match(html, /data-i18n="desktopOnly\.message"/);
 	assert.match(html, /class="desktop-gate-download"[^>]*data-i18n="download\.androidGate"/);
 	assert.match(html, /data-i18n="desktopOnly\.apkNote"/);
+	assert.match(html, /class="discord-link" href="https:\/\/discord\.gg\/ZZGGnBvJeK"/);
+	assert.match(html, /class="desktop-gate-community" href="https:\/\/discord\.gg\/ZZGGnBvJeK"/);
 });
 
 test('locale initialization never consults browser language or modifies camera data', async () => {
