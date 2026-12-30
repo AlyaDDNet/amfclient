@@ -29,8 +29,8 @@ test('AMF Client 2.1 platform downloads use the published release assets', async
 	]);
 	assert.deepEqual([actions[3]?.label, actions[3]?.href, actions[3]?.download], ['i18n:download.github', AMF_DOWNLOAD.releaseUrl, undefined]);
 	const expectedLayout = {
-		desktop: [[22, 256, 279, 56], [317, 256, 279, 56], [22, 318, 279, 56], [317, 318, 279, 56]],
-		tablet: [[22, 330, 139, 42], [167, 330, 139, 42], [312, 330, 139, 42], [457, 330, 139, 42]],
+		desktop: [[53, 249, 244, 46], [321, 249, 244, 46], [53, 307, 244, 46], [321, 307, 244, 46]],
+		tablet: [[44, 330, 122, 34], [180, 330, 122, 34], [316, 330, 122, 34], [452, 330, 122, 34]],
 		mobile: [[18, 505, 336, 58], [18, 571, 336, 58], [18, 637, 336, 58], [18, 703, 336, 58]],
 	} as const;
 	const download = content.sections.find(section => section.id === 'download')!;
