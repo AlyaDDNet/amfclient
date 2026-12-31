@@ -224,7 +224,7 @@ BestClient исследован как референс поведения на�
 Comfort entity atlas — CC BY-SA 3.0, автор louis; этот официальный ресурс DDNet
 побайтно совпадает с atlas режима Entities на BestClient. См. `THIRD_PARTY.md` и
 `public/licenses/`. Официальная ссылка скачивания ведёт только на существующий
-[release v2.0.1](https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.0.1).
+[release v2.1.1](https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.1).
 
 ## Проверки
 

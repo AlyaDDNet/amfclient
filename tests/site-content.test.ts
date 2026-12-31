@@ -14,12 +14,12 @@ const routePath = resolve('public/camera-route.json');
 
 test('AMF Client 2.1 platform downloads use the published release assets', async () => {
 	const content = validateContent(JSON.parse(await readFile(contentPath, 'utf8')));
-	assert.equal(AMF_DOWNLOAD.version, '2.1.0');
-	assert.equal(AMF_DOWNLOAD.url, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Windows-x64-Release-Portable.zip');
-	assert.equal(AMF_DOWNLOAD.linuxUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Linux-x86_64-Release-Portable.tar.gz');
-	assert.equal(AMF_DOWNLOAD.androidUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Android-Universal-Release.apk');
-	assert.equal(AMF_DOWNLOAD.releaseUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.0');
-	assert.equal(AMF_DOWNLOAD.assetName, 'AMFClient-2.1.0-Nova-Windows-x64-Release-Portable.zip');
+	assert.equal(AMF_DOWNLOAD.version, '2.1.1');
+	assert.equal(AMF_DOWNLOAD.url, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Windows-x64-Release-Portable.zip');
+	assert.equal(AMF_DOWNLOAD.linuxUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Linux-x86_64-Release-Portable.tar.gz');
+	assert.equal(AMF_DOWNLOAD.androidUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Android-Universal-Release.apk');
+	assert.equal(AMF_DOWNLOAD.releaseUrl, 'https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.1');
+	assert.equal(AMF_DOWNLOAD.assetName, 'AMFClient-2.1.1-Nova-Windows-x64-Release-Portable.zip');
 	const actions = content.sections.find(section => section.id === 'download')?.actions ?? [];
 	assert.equal(actions.length, 4);
 	assert.deepEqual(actions.slice(0, 3).map(action => [action.label, action.href, action.download]), [

@@ -2999,22 +2999,22 @@
       "actions": [
         {
           "label": "i18n:download.windows",
-          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Windows-x64-Release-Portable.zip",
+          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Windows-x64-Release-Portable.zip",
           "download": true
         },
         {
           "label": "i18n:download.linux",
-          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Linux-x86_64-Release-Portable.tar.gz",
+          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Linux-x86_64-Release-Portable.tar.gz",
           "download": true
         },
         {
           "label": "i18n:download.android",
-          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Android-Universal-Release.apk",
+          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Android-Universal-Release.apk",
           "download": true
         },
         {
           "label": "i18n:download.github",
-          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.0"
+          "href": "https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.1"
         }
       ],
       "layout": {

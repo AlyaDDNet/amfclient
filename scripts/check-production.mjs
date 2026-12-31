@@ -23,12 +23,12 @@ for(const section of content.sections){
 }
 const download=content.sections.find(section=>section.id==='download');
 const expectedDownloads=[
-  ['i18n:download.windows','https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Windows-x64-Release-Portable.zip'],
-  ['i18n:download.linux','https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Linux-x86_64-Release-Portable.tar.gz'],
-  ['i18n:download.android','https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.0/AMFClient-2.1.0-Nova-Android-Universal-Release.apk'],
+  ['i18n:download.windows','https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Windows-x64-Release-Portable.zip'],
+  ['i18n:download.linux','https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Linux-x86_64-Release-Portable.tar.gz'],
+  ['i18n:download.android','https://github.com/AlyaDDNet/AMF-Client/releases/download/v2.1.1/AMFClient-2.1.1-Nova-Android-Universal-Release.apk'],
 ];
 if(download?.actions?.length!==4||download.actions.slice(0,3).some((action,index)=>action.download!==true||action.label!==expectedDownloads[index]?.[0]||action.href!==expectedDownloads[index]?.[1]))throw new Error('The three direct AMF Client 2.1 platform downloads are missing or out of order.');
-if(download.actions[3]?.href!=='https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.0'||download.actions[3]?.label!=='i18n:download.github'||download.actions[3]?.download===true)throw new Error('The existing GitHub release link is missing from the download frame.');
+if(download.actions[3]?.href!=='https://github.com/AlyaDDNet/AMF-Client/releases/tag/v2.1.1'||download.actions[3]?.label!=='i18n:download.github'||download.actions[3]?.download===true)throw new Error('The existing GitHub release link is missing from the download frame.');
 for(const breakpoint of ['desktop','tablet','mobile'])for(let index=0;index<4;index++){
   const action=download.layout?.[breakpoint]?.[`action-${index}`];
   if(!action||action.coordinateSpace!=='parent'||action.parentId!=='nova-panel')throw new Error(`Platform download button layout is missing: ${breakpoint}/action-${index}`);
